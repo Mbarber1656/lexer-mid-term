@@ -172,21 +172,34 @@ To simplify testing **test.sh** script is provided. In order to use the script, 
 ````
 The expected output is
 ````
-files/complex.cci.ANS vs. files/complex.cci.lexer
-You passed the test
+  [i] files/complex.cci.ANS vs. files/complex.cci.lexer
+  [✔] You passed the test
 
-files/date.cci.ANS vs. files/date.cci.lexer
-You passed the test
+  [i] files/date.cci.ANS vs. files/date.cci.lexer
+  [✔] You passed the test
 
-files/list.cci.ANS vs. files/list.cci.lexer
-You passed the test
+  [i] files/list.cci.ANS vs. files/list.cci.lexer
+  [✔] You passed the test
 
-files/natural.cci.ANS vs. files/natural.cci.lexer
-You passed the test
+  [i] files/natural.cci.ANS vs. files/natural.cci.lexer
+  [✔] You passed the test
 
 (continue...)
 ````
 You will need to submit a snapshot of your output from running **test.sh** script to demonstrate that you tested your program against all files.
+
+You will see the following if something goes wrong
+````
+  [i] files/complex.cci.ANS vs. files/complex.cci.lexer
+  [✖] Test failed 
+
+1c1
+< module (keyword)
+---
+> module (identifier)
+
+(continue...)
+````
 
 ### Additional requirements
 You are required to do your own work for this assignment. Failure to comply will result in a score of 0 for this homework. Your program may not ask the user for the name of a file to scan, the number of files to scan, or anything of this sort. If your lexer does not process command-line arguments for any reason, at least 10% of the total possible points on this assignment will be deducted from your score.
