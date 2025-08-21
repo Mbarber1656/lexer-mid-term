@@ -11,7 +11,11 @@ int main()
         fprintf(stderr, "Error opening file\n");
         exit(1);
     }
-    //FILE *fout = fopen("");
+    FILE *fout = fopen("out.lexer", "w");
+    if(!fout){
+        fprintf(stderr, "Error opening file\n");
+        exit(1);
+    }
     int comment = 0;
     while((c = fgetc(line)) !=EOF){
         if(!comment){
