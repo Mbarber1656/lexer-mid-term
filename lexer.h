@@ -1,9 +1,7 @@
-#ifdef lexer_h
+#ifndef lexer_h
 #define lexer_h
-
 #include <stdio.h>
-#include <stdlib.h>
 
-int checkcomment(*char c);
-
+int checkComment(FILE *file, int comment);
+void checkString(FILE *file, FILE *fout);
 #endif
