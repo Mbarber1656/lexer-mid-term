@@ -1,5 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <stdbool.h>
+#include <string.h>
 #include "lexer.h"
 int main()
 {
@@ -21,28 +23,38 @@ int main()
             switch (c)
             {
                 case '"' :
-                    fprintf(fout, "\n%c",c);
+                    fprintf(fout, "%c",c);
                     checkString(fp,fout);
                     break;
+                case '\'':
+                    fprintf(fout, "%c",c);
+                    c = (char)fgetc(fp);
+                    fprintf(fout, "%c",c);
+                    c = (char)fgetc(fp);
+                    fprintf(fout, "%c (character literal)\n",c);
                 case '*' :
-                    if (comment == 1){
-                        
-                        comment = checkComment(fp,comment);
-                        if(comment == 0){
-                            fprintf(fout, "%c",c);
-                            c = (char)fgetc(fp);
-                            fprintf(fout, "%c (comment)\n",c );
-                            break;
-                        }
-                        else{
-                            fprintf(fout, "%c",c);
-                        }
-                    }
+                    break;
                 case '/' : 
                     comment = checkComment(fp,comment);
+                    if(comment){
+                        fprintf(fout, "%c",c);
+                        break;
+                    }
                 default: 
-                    if(c != ' ')
-                        fprintf(fout, "%c", c);
+                if(c != ' ' && c!= '\n'){
+                    if(!isDigit(c)){
+                        if(!isDelimiter(c)){
+                            checkKeyword(fp,fout,c);
+                        }
+                        else{
+                            checkOperator(fp, fout,c);
+                        }
+                    }
+                    else{
+                        checkInteger(fp,fout,c);
+                    }
+                }
+                        
 
             }
         }
@@ -52,20 +64,19 @@ int main()
             {
                 case '*' :
                 
-                comment = checkComment(fp,comment);
-                if(comment == 0){
-                    fprintf(fout, "%c",c);
-                    c = (char)fgetc(fp);
-                    fprintf(fout, "%c (comment)",c );
+                    comment = checkComment(fp,comment);
+                    if(comment == 0){
+                        fprintf(fout, "%c",c);
+                        c = (char)fgetc(fp);
+                        fprintf(fout, "%c (comment)\n",c );
+                    }
+                    else{
+                        fprintf(fout, "%c",c);
+                    }
                     break;
-                }
-                else{
-                    fprintf(fout, "%c",c);
-                    break;
-                }
                 default:
                 if(comment == 1)
-                        fprintf(fout, "%c", c);
+                    fprintf(fout, "%c", c);
             }
         }
     }
