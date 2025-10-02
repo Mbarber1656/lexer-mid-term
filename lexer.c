@@ -39,7 +39,13 @@ void checkOperator(FILE *file, FILE *fout, char c){
     char ch;
     ch = (char)fgetc(file);
     if(isDelimiter(ch) && ch != ' '){
-        fprintf(fout, "%c%c (operator)\n",c,ch);
+        if(checkValidOp(c,ch)){
+            fprintf(fout, "%c%c (operator)\n",c,ch);
+        }
+        else{
+            ungetc(ch,file);
+            fprintf(fout, "%c (operator)\n",c);
+        }
     }
     else{
         ungetc(ch,file);
@@ -48,7 +54,29 @@ void checkOperator(FILE *file, FILE *fout, char c){
 }
 
 void checkInteger(FILE *file, FILE *fout, char c){
+    char buffer[256];
+    char ch;
+    int i = 0;
 
+    buffer[i] = c;
+    i++;
+    while(isDigit(ch = (char)fgetc(file)) || ch == '.'){
+        if(ch == '.'){
+            if((ch = (char)fgetc(file))== '.'){
+                ungetc(ch, file);
+                ungetc(ch,file);
+                break;
+            }
+            else{
+                ungetc(ch,file);
+            }
+        }
+        buffer[i] = ch;
+        i++;
+    }
+    ungetc(ch,file);
+    buffer[i] = '\0';
+    fprintf(fout,"%s (numeric literal)\n",buffer);
 }
 bool isDelimiter(char chr) {
     return (chr == ' ' || chr == '+' || chr == '-' || chr == '*' || chr == '/' ||
@@ -88,6 +116,17 @@ bool isKeyword(char* str) {
     for (int i = 0; i < sizeof(keywords) / sizeof(keywords[0]); i++) {
         if (strcmp(str, keywords[i]) == 0) {
         return true;
+        }
+    }
+    return false;
+}
+
+bool checkValidOp(char c,char ch){
+    char buffer[3] = {c, ch, '\0'};
+    const char* operators[] = {":="   ".."   "<<"   ">>"   "<>"   "<="   ">="   "**"  "!="   "=>"};
+     for (int i = 0; i < sizeof(operators) / sizeof(operators[0]); i++) {
+        if (strcmp(buffer, operators[i]) == 0) {
+            return true;
         }
     }
     return false;

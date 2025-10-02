@@ -7,7 +7,7 @@ int main()
 {
     FILE *fp;
     char c;
-    fp = fopen("files/complex.cci", "r");
+    fp = fopen("files/trie.ccx", "r");
     if(!fp){
         fprintf(stderr, "Error opening file\n");
         exit(1);
