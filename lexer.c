@@ -60,19 +60,20 @@ void checkInteger(FILE *file, FILE *fout, char c){
 
     buffer[i] = c;
     i++;
-    while(isDigit(ch = (char)fgetc(file)) || ch == '.'){
+    while(isDigit(ch = (char)fgetc(file)) || ch == '.' || ch == '#'){
         if(ch == '.'){
             if((ch = (char)fgetc(file))== '.'){
                 ungetc(ch, file);
-                ungetc(ch,file);
                 break;
             }
             else{
                 ungetc(ch,file);
             }
         }
-        buffer[i] = ch;
-        i++;
+            buffer[i] = ch;
+            i++;
+        
+        
     }
     ungetc(ch,file);
     buffer[i] = '\0';
@@ -82,10 +83,10 @@ bool isDelimiter(char chr) {
     return (chr == ' ' || chr == '+' || chr == '-' || chr == '*' || chr == '/' ||
             chr == ',' || chr == ';' || chr == '%' || chr == '>' || chr == '<' ||
             chr == '=' || chr == '(' || chr == ')' || chr == '[' || chr == ']' ||
-            chr == '{' || chr == '}' || chr == ':');
+            chr == '{' || chr == '}' || chr == ':' || chr == '.' || chr == '!' || chr == '#');
 }
 bool isDigit(char chr) {
-    return (chr == '1' || chr == '2' || chr == '3' || chr == '4' || chr == '5' ||
+    return (chr == '0' || chr == '1' || chr == '2' || chr == '3' || chr == '4' || chr == '5' ||
             chr == '6' || chr == '7' || chr == '8' || chr == '9');
 }
 
@@ -122,10 +123,9 @@ bool isKeyword(char* str) {
 }
 
 bool checkValidOp(char c,char ch){
-    char buffer[3] = {c, ch, '\0'};
-    const char* operators[] = {":="   ".."   "<<"   ">>"   "<>"   "<="   ">="   "**"  "!="   "=>"};
+    const char* operators[] = {":=",   "..",   "<<",   ">>",   "<>",   "<=",   ">=",   "**",  "!=",   "=>"};
      for (int i = 0; i < sizeof(operators) / sizeof(operators[0]); i++) {
-        if (strcmp(buffer, operators[i]) == 0) {
+        if (c == operators[i][0] && ch == operators[i][1]) {
             return true;
         }
     }

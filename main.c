@@ -3,16 +3,20 @@
 #include <stdbool.h>
 #include <string.h>
 #include "lexer.h"
-int main()
+int main(int argc, char *argv[])
 {
+    if(argc > 2){
+        perror("Too many arguments entered:  ");
+        exit(1);
+    }
     FILE *fp;
     char c;
-    fp = fopen("files/trie.ccx", "r");
+    fp = fopen(argv[1], "r");
     if(!fp){
         fprintf(stderr, "Error opening file\n");
         exit(1);
     }
-    FILE *fout = fopen("out.lexer", "w");
+    FILE *fout = fopen(strcat(argv[1], ".lexer"), "w");
     if(!fout){
         fprintf(stderr, "Error opening file\n");
         exit(1);
@@ -32,7 +36,6 @@ int main()
                     fprintf(fout, "%c",c);
                     c = (char)fgetc(fp);
                     fprintf(fout, "%c (character literal)\n",c);
-                case '*' :
                     break;
                 case '/' : 
                     comment = checkComment(fp,comment);
