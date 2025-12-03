@@ -1,0 +1,10 @@
+[core]
+	repositoryformatversion = 0
+	filemode = true
+	bare = true
+[remote "origin"]
+	url = https://github.com/Mbarber1656/lexer-midterm-project-Mbarber1656
+	pushurl = https://github.com/Mbarber1656/lexer-mid-term.git
+[branch "main"]
+	remote = origin
+	merge = refs/heads/main
